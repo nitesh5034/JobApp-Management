@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="container narrow">
+    <div class="panel">
+        <h1>Login</h1>
+
+        <form id="loginForm" class="stack">
+            <label>Username
+                <input id="username" required>
+            </label>
+
+            <label>Password
+                <input id="password" type="password" required>
+            </label>
+
+            <button type="submit">Login</button>
+            <p id="message"></p>
+        </form>
+
+        <a href="register.html">Create account</a>
+    </div>
+</div>
+
+<script>
+    document.getElementById("loginForm")
+        .addEventListener("submit", async function(e) {
+            e.preventDefault();
+
+            const body = new URLSearchParams({
+                username: username.value,
+                password: password.value
+            });
+
+            const response = await fetch("/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded"
+                },
+                body: body,
+                credentials: "same-origin"
+            });
+
+            if (!response.ok) {
+                message.textContent = "Invalid username or password";
+                return;
+            }
+
+            const result = await fetch("/api/auth/me");
+            const user = await result.json();
+
+            location.href = user.role === "ADMIN"
+                ? "admin.html"
+                : "index.html";
+        });
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="container narrow">
+    <div class="panel">
+        <h1>Create Account</h1>
+
+        <form id="registerForm" class="stack">
+            <label>Username
+                <input id="username" required minlength="3">
+            </label>
+
+            <label>Email
+                <input id="email" type="email" required>
+            </label>
+
+            <label>Password
+                <input id="password" type="password"
+                       minlength="8" required>
+            </label>
+
+            <button type="submit">Register</button>
+            <p id="message"></p>
+        </form>
+
+        <a href="login.html">Already registered? Login</a>
+    </div>
+</div>
+
+<script>
+    document.getElementById("registerForm")
+        .addEventListener("submit", async function(e) {
+            e.preventDefault();
+
+            const payload = {
+                username: username.value.trim(),
+                email: email.value.trim(),
+                password: password.value
+            };
+
+            const response = await fetch("/api/auth/register", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify(payload)
+            });
+
+            const data = await response.json();
+            message.textContent = data.message;
+
+            if (response.ok) {
+                setTimeout(() => location.href = "login.html", 1000);
+            }
+        });
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Apply | JobPortal</title><link rel="stylesheet" href="css/style.css"></head>
+<body><header class="topbar"><a class="brand" href="index.html">JobPortal</a><nav><a href="index.html">Jobs</a><a class="active" href="apply.html">Apply</a><a href="admin.html">Admin</a><a href="login.html">Login / Role</a></nav></header>
+<main class="container narrow"><section class="hero compact"><p class="eyebrow">TAKE THE NEXT STEP</p><h1>Job application</h1><p>Submit your details for an active job.</p></section>
+<section class="panel"><form id="applyForm" class="stack">
+<label>Applicant name<input id="applicantName" required minlength="2" maxlength="100" placeholder="Your full name"></label>
+<label>Email address<input id="applicantEmail" type="email" required maxlength="150" placeholder="you@example.com"></label>
+<label>Select job<select id="jobId" required><option value="">Loading active jobs...</option></select></label>
+<button type="submit">Submit application</button><p id="applyMessage" class="message"></p>
+</form></section></main><script src="js/common.js"></script><script src="js/apply.js"></script></body></html>
